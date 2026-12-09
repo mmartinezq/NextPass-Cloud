@@ -1,0 +1,53 @@
+# Dependencias
+node_modules/
+
+# Archivos compilados
+dist/
+build/
+coverage/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Credenciales y claves privadas
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+id_rsa
+id_ed25519
+.ssh/
+secrets/
+credentials/
+
+# Respaldos de base de datos
+backups/
+*.dump
+*.backup
+*.tar.gz
+
+# Datos privados de pruebas
+usuarios-concurrencia.json
+usuarios-demo.json
+demo-salida.txt
+preparacion-salida.txt
+*tokens*.json
+
+# Configuraciones hist?ricas
+docker-compose.pre-*.yml
+docker-compose.local.yml
+nginx.pre-https.conf
+
+# Evidencias y resultados
+evidencias/
+resultados/
+*.log
+
+# Archivos temporales
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

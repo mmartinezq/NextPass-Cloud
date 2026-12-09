@@ -1,0 +1,32 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Monitoreo de Prometheus
+  - job_name: "prometheus"
+    static_configs:
+      - targets:
+          - "localhost:9090"
+
+  # Monitoreo de las replicas del backend
+  - job_name: "nextpass-backend"
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names:
+          - "backend"
+        type: A
+        port: 3000
+        refresh_interval: 10s
+
+  # Monitoreo de contenedores
+  - job_name: "cadvisor"
+    static_configs:
+      - targets:
+          - "cadvisor:8080"
+
+  # Monitoreo del sistema Linux
+  - job_name: "node-exporter"
+    static_configs:
+      - targets:
+          - "node-exporter:9100"
